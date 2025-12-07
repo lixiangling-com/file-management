@@ -1,0 +1,166 @@
+{
+  "name": "文件管理系统API文档",
+  "description": "文件管理系统的API接口文档",
+  "apis": [
+    {
+      "name": "发送注册验证码",
+      "method": "POST",
+      "path": "/api/user/send-register-code",
+      "params": {
+        "body": {
+          "email": "用户邮箱",
+          "username": "用户名",
+          "password": "密码"
+        }
+      },
+      "response": "Boolean值表示是否发送成功"
+    },
+    {
+      "name": "验证验证码并注册",
+      "method": "POST",
+      "path": "/api/user/verify-and-register",
+      "params": {
+        "body": {
+          "email": "用户邮箱",
+          "code": "验证码"
+        }
+      },
+      "response": "UserVO对象"
+    },
+    {
+      "name": "用户登录",
+      "method": "POST",
+      "path": "/api/user/login",
+      "params": {
+        "body": {
+          "email": "用户邮箱",
+          "password": "密码"
+        }
+      },
+      "response": "token字符串"
+    },
+    {
+      "name": "创建存储桶",
+      "method": "POST",
+      "path": "/api/bucket/create",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "params": {
+        "body": {
+          "name": "存储桶名称"
+        }
+      },
+      "response": "BucketVO对象"
+    },
+    {
+      "name": "获取我的存储桶列表",
+      "method": "GET",
+      "path": "/api/bucket/list",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "response": "BucketVO对象列表"
+    },
+    {
+      "name": "上传文件",
+      "method": "POST",
+      "path": "/api/file/upload",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "params": {
+        "query": {
+          "bucketId": "存储桶ID",
+          "prefix": "文件前缀路径"
+        },
+        "body": {
+          "file": "要上传的文件"
+        }
+      },
+      "response": "FileVO对象"
+    },
+    {
+      "name": "获取存储桶中特定前缀的文件",
+      "method": "GET",
+      "path": "/api/file/list",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "params": {
+        "query": {
+          "bucketId": "存储桶ID",
+          "prefix": "文件前缀路径（可选，默认为空字符串）"
+        }
+      },
+      "response": "FileVO对象列表"
+    },
+    {
+      "name": "下载文件",
+      "method": "GET",
+      "path": "/api/file/download/{fileId}",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "params": {
+        "path": {
+          "fileId": "文件ID"
+        }
+      },
+      "response": "文件下载流"
+    },
+    {
+      "name": "删除文件",
+      "method": "DELETE",
+      "path": "/api/file/delete/{fileId}",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      },
+      "params": {
+        "path": {
+          "fileId": "文件ID"
+        }
+      },
+      "response": "Boolean值表示是否删除成功"
+    }
+  ],
+  "models": {
+    "UserRegisterRequest": {
+      "email": "用户邮箱",
+      "username": "用户名",
+      "password": "密码"
+    },
+    "VerifyCodeRequest": {
+      "email": "用户邮箱",
+      "code": "验证码"
+    },
+    "UserLoginRequest": {
+      "email": "用户邮箱",
+      "password": "密码"
+    },
+    "BucketCreateRequest": {
+      "name": "存储桶名称"
+    },
+    "UserVO": {
+      "id": "用户ID",
+      "email": "邮箱",
+      "username": "用户名",
+      "createTime": "创建时间",
+      "updateTime": "更新时间"
+    },
+    "BucketVO": {
+      "id": "存储桶ID",
+      "name": "存储桶名称",
+      "createTime": "创建时间",
+      "updateTime": "更新时间"
+    },
+    "FileVO": {
+      "id": "文件ID",
+      "prefix": "文件前缀（虚拟路径）",
+      "name": "文件名",
+      "size": "文件大小",
+      "createTime": "创建时间",
+      "updateTime": "更新时间"
+    }
+  }
+}
